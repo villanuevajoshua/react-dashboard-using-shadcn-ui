@@ -1,5 +1,5 @@
 import React from "react";
-import { Route, Routes, Outlet } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import AdminLayout from "@/components/layouts/admin/main";
 import Students from "@/pages/admin/students";
 import Dashboard from "@/pages/admin/dashboard";
@@ -11,24 +11,19 @@ import UserLoginForm from "@/pages/auth/login-form";
 const AppRoutes: React.FC = () => {
   return (
     <Routes>
-      {/* Auth routes */}
-      <Route path="login" element={<UserLoginForm/>}/>
-      <Route path="register" element={<UserRegisterForm/>}/>
-      <Route path="/*" element={<NotFound/>}/>
-
-      {/* Admin routes */}
+      <Route path="/login" element={<UserLoginForm />} />
+      <Route path="/register" element={<UserRegisterForm />} />
       <Route
-        path=""
+        path="/"
         element={
-          <AdminLayout>
-            <Outlet />
-          </AdminLayout>
+          <AdminLayout />
         }
       >
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/students" element={<Students />} />
-        <Route path="/settings" element={<SettingsMain />} />
+        <Route index element={<Dashboard />} />
+        <Route path="students" element={<Students />} />
+        <Route path="settings" element={<SettingsMain />} />
       </Route>
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 };

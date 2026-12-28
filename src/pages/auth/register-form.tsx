@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { RegisterSchema } from "@/lib/schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import type { z } from "zod";
 function UserRegisterForm() {
   const form = useForm<z.infer<typeof RegisterSchema>>({
 
@@ -36,7 +37,7 @@ function UserRegisterForm() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  function onSubmit(values: z.infer<typeof RegisterSchema>) {
     console.log(values);
   }
 

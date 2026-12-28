@@ -1,18 +1,11 @@
 "use client";
 
 import { ColumnDef } from "@tanstack/react-table";
-import { ArrowUpDown, MoreHorizontal } from "lucide-react";
+import { ArrowUpDown } from "lucide-react";
 import { Button } from "../../components/ui/button";
+import type { Student } from "../student-summary";
 
-export type Payment = {
-  id: string;
-  name: string;
-  // amount: number;
-  gender: "Male" | "Female";
-  email: string;
-};
-
-export const columns: ColumnDef<Payment>[] = [
+export const columns: ColumnDef<Student>[] = [
   {
     accessorKey: "name",
     header: ({ column }) => {
