@@ -22,6 +22,7 @@ import {
 import { useForm } from "react-hook-form";
 import { LoginSchema } from "@/lib/schema";
 import { fetchLogin } from "@/lib/apis/auth/login";
+import type { z } from "zod";
 
 const UserLoginForm = () => {
   const form = useForm<z.infer<typeof LoginSchema>>({
